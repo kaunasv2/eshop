@@ -10,7 +10,7 @@
             <form method="POST" action="{{ route('products.store') }}" novalidate>
                 @csrf
 
-                @include('products._form')
+                @include('products.form')
 
                 <div class="d-flex gap-2">
                     <button type="submit" class="btn btn-primary">
