@@ -14,27 +14,59 @@
             {{ __('store.brand_name') }}
         </a>
 
-        <div class="d-flex align-items-center gap-2">
-            <a class="btn btn-outline-light btn-sm" href="{{ route('products.index') }}">
-                {{ __('store.nav_products') }}
-            </a>
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-            @auth
-                <a class="btn btn-success btn-sm" href="{{ route('products.create') }}">
-                    {{ __('store.nav_create') }}
-                </a>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a
+                        class="nav-link {{ request()->routeIs('products.index') ? 'active' : '' }}"
+                        href="{{ route('products.index') }}"
+                    >
+                        {{ __('store.nav_all_products') }}
+                    </a>
+                </li>
 
-                <form method="POST" action="{{ route('logout') }}" class="d-inline m-0">
-                    @csrf
-                    <button type="submit" class="btn btn-warning btn-sm">
-                        {{ __('auth.logout_button') }}
-                    </button>
-                </form>
-            @else
-                <a class="btn btn-primary btn-sm" href="{{ route('login') }}">
-                    {{ __('auth.nav_login') }}
-                </a>
-            @endauth
+                @foreach ($categories ?? \App\Http\Controllers\ProductController::CATEGORIES as $categoryKey)
+                    <li class="nav-item">
+                        <a
+                            class="nav-link {{ request()->routeIs('products.category') && request()->route('category') === $categoryKey ? 'active' : '' }}"
+                            href="{{ route('products.category', $categoryKey) }}"
+                        >
+                            {{ __('store.categories.' . $categoryKey) }}
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+
+            <div class="d-flex align-items-center gap-2">
+                @auth
+                    <a class="btn btn-success btn-sm" href="{{ route('products.create') }}">
+                        {{ __('store.nav_create') }}
+                    </a>
+
+                    <form method="POST" action="{{ route('logout') }}" class="d-inline m-0">
+                        @csrf
+                        <button type="submit" class="btn btn-warning btn-sm">
+                            {{ __('auth.logout_button') }}
+                        </button>
+                    </form>
+                @else
+                    <a class="btn btn-primary btn-sm" href="{{ route('login') }}">
+                        {{ __('auth.nav_login') }}
+                    </a>
+                @endauth
+            </div>
         </div>
     </div>
 </nav>
