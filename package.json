@@ -23,5 +23,11 @@
     },
     "overrides": {
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+    },
+    "devDependencies": {
+        "bootstrap": "^5.3.9",
+        "laravel-mix": "^6.0.49",
+        "sass": "^1.108.2",
+        "sweetalert2": "^11.26.26"
     }
 }
