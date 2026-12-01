@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Requests;
 
+use App\Http\Controllers\ProductController;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -29,7 +32,7 @@ class ProductRequest extends FormRequest
             'location' => ['required', 'string', 'max:255'],
             'price' => ['required', 'numeric', 'min:0.01'],
             'stock' => ['required', 'integer', 'min:0'],
-            'category' => ['required', 'string', Rule::in(['fish', 'plants', 'equipment', 'food'])],
+            'category' => ['required', 'string', Rule::in(ProductController::CATEGORIES)],
         ];
     }
 

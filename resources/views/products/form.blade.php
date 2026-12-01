@@ -50,9 +50,9 @@
             class="form-select @error('category') is-invalid @enderror"
         >
             <option value="">--</option>
-            @foreach (__('store.categories') as $categoryKey => $categoryLabel)
+            @foreach ($categories ?? \App\Http\Controllers\ProductController::CATEGORIES as $categoryKey)
                 <option value="{{ $categoryKey }}" @selected($selectedCategory === $categoryKey)>
-                    {{ $categoryLabel }}
+                    {{ __('store.categories.' . $categoryKey) }}
                 </option>
             @endforeach
         </select>

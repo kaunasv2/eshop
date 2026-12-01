@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProductRequest;
@@ -10,6 +12,18 @@ use Illuminate\View\View;
 class ProductController extends Controller
 {
     /**
+     * Allowed product catalog categories.
+     *
+     * @var array<int, string>
+     */
+    public const CATEGORIES = [
+        'fish',
+        'plants',
+        'equipment',
+        'food',
+    ];
+
+    /**
      * Display a listing of aquarium products.
      */
     public function index(): View
@@ -18,6 +32,26 @@ class ProductController extends Controller
 
         return view('products.index', [
             'products' => $products,
+            'categories' => self::CATEGORIES,
+        ]);
+    }
+
+    /**
+     * Display products filtered by a specific category page.
+     */
+    public function category(string $category): View
+    {
+        abort_unless(in_array($category, self::CATEGORIES, true), 404);
+
+        $products = Product::query()
+            ->where('category', $category)
+            ->orderByDesc('created_at')
+            ->get();
+
+        return view('products.category', [
+            'products' => $products,
+            'currentCategory' => $category,
+            'categories' => self::CATEGORIES,
         ]);
     }
 
@@ -28,6 +62,7 @@ class ProductController extends Controller
     {
         return view('products.show', [
             'product' => $product,
+            'categories' => self::CATEGORIES,
         ]);
     }
 
@@ -38,6 +73,7 @@ class ProductController extends Controller
     {
         return view('products.create', [
             'product' => new Product(),
+            'categories' => self::CATEGORIES,
         ]);
     }
 
@@ -60,6 +96,7 @@ class ProductController extends Controller
     {
         return view('products.edit', [
             'product' => $product,
+            'categories' => self::CATEGORIES,
         ]);
     }
 
