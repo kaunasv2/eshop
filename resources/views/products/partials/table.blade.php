@@ -50,6 +50,10 @@
                             method="POST"
                             action="{{ route('products.destroy', $product) }}"
                             class="d-inline delete-product-form"
+                            data-confirm-title="{{ __('store.delete_confirm_title') }}"
+                            data-confirm-text="{{ __('store.delete_confirm_text') }}"
+                            data-confirm-yes="{{ __('store.delete_confirm_yes') }}"
+                            data-confirm-cancel="{{ __('store.delete_confirm_cancel') }}"
                         >
                             @csrf
                             @method('DELETE')

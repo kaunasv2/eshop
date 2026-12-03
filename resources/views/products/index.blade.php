@@ -15,5 +15,3 @@
 
     @include('products.partials.table', ['products' => $products])
 @endsection
-
-@include('products.partials.delete_script')
