@@ -1,3 +1,5 @@
+import * as bootstrap from 'bootstrap';
 import Swal from 'sweetalert2';
-import 'bootstrap';
+
+window.bootstrap = bootstrap;
 window.Swal = Swal;

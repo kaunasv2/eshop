@@ -5,9 +5,8 @@ return [
     'nav_products' => 'Prekės',
     'nav_all_products' => 'Visos prekės',
     'nav_create' => 'Nauja prekė',
-    'nav_login' => 'Prisijungti',
 
-    'list_title' => 'Akvariuminių žuvų ir prekių sąrašas',
+    'list_title' => 'Akvariuminių žuvų ir prekių katalogas',
     'category_title' => 'Katalogas: :category',
     'category_empty' => 'Šioje kategorijoje prekių kol kas nėra.',
 
@@ -27,11 +26,21 @@ return [
     'field_stock' => 'Kiekis sandėlyje',
     'field_category' => 'Kategorija',
 
+    'stock_unit' => 'vnt.',
+    'stock_empty' => '0 vnt.',
+
     'categories' => [
         'fish' => 'Akvariuminės žuvys',
         'plants' => 'Akvariumo augalai',
         'equipment' => 'Įranga',
         'food' => 'Pašarai',
+    ],
+
+    'category_descriptions' => [
+        'fish' => 'Gėlavandenės ir dekoratyvinės akvariumo žuvys.',
+        'plants' => 'Gyvi akvariumo augalai ir augmenija akvariumo aplinkai.',
+        'equipment' => 'Filtrai, šildytuvai, apšvietimas, kompresoriai ir kita akvariumo priežiūros įranga.',
+        'food' => 'Specializuotas pašaras įvairių rūšių akvariumo žuvims.',
     ],
 
     'create_title' => 'Naujos prekės kūrimas',

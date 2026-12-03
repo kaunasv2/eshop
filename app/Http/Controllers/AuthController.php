@@ -24,7 +24,9 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->route('products.index');
+            return redirect()
+                ->route('products.index')
+                ->with('status', __('auth.login_success'));
         }
 
         return back()

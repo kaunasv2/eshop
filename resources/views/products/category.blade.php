@@ -3,52 +3,75 @@
 @section('title', __('store.category_title', ['category' => __('store.categories.' . $currentCategory)]))
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 m-0">
-            {{ __('store.category_title', ['category' => __('store.categories.' . $currentCategory)]) }}
-        </h1>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h1 class="h3 fw-bold m-0">
+                {{ __('store.categories.' . $currentCategory) }}
+            </h1>
+            <small class="text-muted">{{ __('store.category_descriptions.' . $currentCategory) }}</small>
+        </div>
 
         @auth
-            <a href="{{ route('products.create') }}" class="btn btn-success">
-                {{ __('store.add_button') }}
+            <a href="{{ route('products.create') }}" class="btn btn-aqua-create">
+                + {{ __('store.add_button') }}
             </a>
         @endauth
     </div>
 
     @if ($products->isEmpty())
-        <div class="alert alert-info">
+        <div class="alert alert-info border-0 shadow-sm rounded-3">
             {{ __('store.category_empty') }}
         </div>
     @else
-        <div class="table-responsive bg-white shadow-sm rounded">
-            <table class="table table-striped table-hover align-middle mb-0">
-                <thead class="table-dark">
+        <div class="table-responsive bg-white shadow-sm rounded-4 border">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
                 <tr>
-                    <th>{{ __('store.field_title') }}</th>
+                    <th class="ps-4">{{ __('store.field_title') }}</th>
                     <th>{{ __('store.field_category') }}</th>
                     <th>{{ __('store.field_arrival_date') }}</th>
                     <th>{{ __('store.field_location') }}</th>
                     <th>{{ __('store.field_price') }}</th>
                     <th>{{ __('store.field_stock') }}</th>
-                    <th class="text-end">{{ __('store.view_button') }}</th>
+                    <th class="text-end pe-4">{{ __('store.view_button') }}</th>
                 </tr>
                 </thead>
                 <tbody>
                 @foreach ($products as $product)
                     <tr>
-                        <td>{{ $product->title }}</td>
-                        <td>{{ __('store.categories.' . $product->category) }}</td>
-                        <td>{{ optional($product->arrival_date)->format('Y-m-d') }}</td>
+                        <td class="ps-4 fw-semibold">
+                            <a href="{{ route('products.show', $product) }}" class="text-decoration-none text-dark">
+                                {{ $product->title }}
+                            </a>
+                        </td>
+                        <td>
+                            <span class="badge rounded-pill text-bg-info bg-opacity-25 text-dark border border-info-subtle">
+                                {{ __('store.categories.' . $product->category) }}
+                            </span>
+                        </td>
+                        <td class="text-muted">{{ optional($product->arrival_date)->format('Y-m-d') }}</td>
                         <td>{{ $product->location }}</td>
-                        <td>{{ number_format((float) $product->price, 2) }} EUR</td>
-                        <td>{{ $product->stock }}</td>
-                        <td class="text-end">
-                            <a href="{{ route('products.show', $product) }}" class="btn btn-info btn-sm text-white">
+                        <td class="fw-semibold text-nowrap">{{ number_format((float) $product->price, 2) }} EUR</td>
+                        <td>
+                            @if ((int) $product->stock > 0)
+                                <span class="d-inline-flex align-items-center gap-2 fw-semibold text-dark">
+            <span class="rounded-circle bg-success" style="width: 8px; height: 8px;"></span>
+            {{ $product->stock }} {{ __('store.stock_unit') }}
+                        </span>
+                            @else
+                                <span class="d-inline-flex align-items-center gap-2 text-muted">
+            <span class="rounded-circle bg-danger" style="width: 8px; height: 8px;"></span>
+            {{ __('store.stock_empty') }}
+                        </span>
+                            @endif
+                        </td>
+                        <td class="text-end pe-4 text-nowrap">
+                            <a href="{{ route('products.show', $product) }}" class="btn btn-outline-primary btn-sm">
                                 {{ __('store.view_button') }}
                             </a>
 
                             @auth
-                                <a href="{{ route('products.edit', $product) }}" class="btn btn-primary btn-sm">
+                                <a href="{{ route('products.edit', $product) }}" class="btn btn-outline-secondary btn-sm">
                                     {{ __('store.edit_button') }}
                                 </a>
 
@@ -59,7 +82,7 @@
                                 >
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">
                                         {{ __('store.delete_button') }}
                                     </button>
                                 </form>

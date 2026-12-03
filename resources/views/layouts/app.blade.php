@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', __('store.brand_name')) - {{ __('store.brand_name') }}</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-light">
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-    <div class="container">
-        <a class="navbar-brand" href="{{ route('products.index') }}">
+<nav class="navbar navbar-expand-lg navbar-dark aqua-navbar mb-4">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold fs-4 me-lg-5" href="{{ route('products.index') }}">
             {{ __('store.brand_name') }}
         </a>
 
@@ -27,7 +27,7 @@
         </button>
 
         <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-3">
                 <li class="nav-item">
                     <a
                         class="nav-link {{ request()->routeIs('products.index') ? 'active' : '' }}"
@@ -49,21 +49,25 @@
                 @endforeach
             </ul>
 
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-auto mt-2 mt-lg-0">
                 @auth
-                    <a class="btn btn-success btn-sm" href="{{ route('products.create') }}">
-                        {{ __('store.nav_create') }}
-                    </a>
+                    <span class="badge text-bg-light text-dark px-3 py-2" style="font-size: 0.9rem;">
+                        {{ auth()->user()->name ?? auth()->user()->email }}
+                    </span>
 
                     <form method="POST" action="{{ route('logout') }}" class="d-inline m-0">
                         @csrf
-                        <button type="submit" class="btn btn-warning btn-sm">
+                        <button type="submit" class="btn btn-warning btn-sm px-3 py-2 fw-semibold">
                             {{ __('auth.logout_button') }}
                         </button>
                     </form>
                 @else
-                    <a class="btn btn-primary btn-sm" href="{{ route('login') }}">
-                        {{ __('auth.nav_login') }}
+                    <span class="badge rounded-pill text-bg-info bg-opacity-25 text-white border border-info-subtle px-3 py-2" style="font-size: 0.9rem;">
+                    {{ __('auth.guest_button') }}
+                    </span>
+
+                    <a class="btn btn-light btn-sm fw-semibold text-dark px-3 py-2" href="{{ route('login') }}">
+                        {{ __('auth.login_button') }}
                     </a>
                 @endauth
             </div>
@@ -82,7 +86,12 @@
     @yield('content')
 </main>
 
-<script src="{{ asset('js/app.js') }}"></script>
+<footer class="aqua-footer py-3">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <span>&copy; {{ date('Y') }} {{ __('store.brand_name') }}</span>
+    </div>
+</footer>
+
 @stack('scripts')
 </body>
 </html>
